@@ -71,6 +71,10 @@ Releases are published by GitHub Actions + GoReleaser on every `vX.Y.Z` tag.
 - Audit rules: `assets/rules.yaml`; device signatures: `assets/signatures.yaml` — editable without touching the engine.
 - Project brief and decisions (in French): [docs/STRUCTURE.md](docs/STRUCTURE.md).
 
+## Suite mode (Géomètre console)
+
+`arpent suite info --json` and `arpent suite run --profile <id> --out <folder> --data <folder>` implement the [suite contract v1](https://github.com/maxb1906/socle/blob/main/CONTRACT.md): no window, NDJSON events on stdout, native reports and `result.json` in `--out`, exit codes 0 to 4. This is how the [Géomètre](https://github.com/maxb1906/geometre) console drives the tool, locally or remotely. Conformance is checked in CI with the socle kit.
+
 ## License
 
 [GPL-3.0](LICENSE). The OUI database comes from the public IEEE registry.

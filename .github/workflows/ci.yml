@@ -101,3 +101,21 @@ jobs:
           $r = Invoke-WebRequest -Uri $url -WebSession $s -UseBasicParsing
           if ($r.StatusCode -ne 200 -or $r.Content -notmatch 'Arpent') { Stop-Process $p; exit 1 }
           Stop-Process $p
+
+  suite-windows:
+    name: Contrat suite (Windows, exe compilé)
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/download-artifact@v8
+        with:
+          name: arpent-binaries
+          path: dist
+      - name: Kit de conformité de la suite (suitecheck, exécution réelle)
+        shell: pwsh
+        run: go run github.com/maxb1906/socle/cmd/suitecheck -tool arpent -params .github/suite-params.json -- ./dist/arpent-windows-amd64.exe

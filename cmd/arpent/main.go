@@ -14,6 +14,8 @@ import (
 
 	"github.com/maxb1906/arpent/internal/config"
 	"github.com/maxb1906/arpent/internal/i18n"
+
+	"github.com/maxb1906/socle/suite"
 )
 
 // stdin est remplaçable dans les tests.
@@ -113,6 +115,15 @@ func usage(e *env, w io.Writer) {
 }
 
 func main() {
+	// Mode suite (console Géomètre) : jamais d'interface, de question ni de pause.
+	if suite.IsSuiteCommand(os.Args[1:]) {
+		b, err := i18n.Default()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(suite.ExitError)
+		}
+		os.Exit(suite.Main(os.Args[2:], suiteTool{bundle: b}, os.Stdout, os.Stderr))
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	code := func() (code int) {
 		// Lancé par double-clic, la fenêtre se ferme à la sortie : on garde

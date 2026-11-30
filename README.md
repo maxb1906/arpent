@@ -71,6 +71,10 @@ Les versions sont publiées par GitHub Actions + GoReleaser à chaque tag `vX.Y.
 - Règles d'audit : `assets/rules.yaml` ; signatures d'appareils : `assets/signatures.yaml` — modifiables sans toucher au moteur.
 - Cadrage et décisions : [docs/STRUCTURE.md](docs/STRUCTURE.md).
 
+## Mode suite (console Géomètre)
+
+`arpent suite info --json` et `arpent suite run --profile <id> --out <dossier> --data <dossier>` implémentent le [contrat suite v1](https://github.com/maxb1906/socle/blob/main/CONTRACT.md) : aucune fenêtre, événements NDJSON sur la sortie standard, rapports natifs et `result.json` dans `--out`, codes de sortie 0 à 4. C'est ainsi que la console [Géomètre](https://github.com/maxb1906/geometre) pilote l'outil, en local ou à distance. La conformité est vérifiée en CI par le kit du socle.
+
 ## Licence
 
 [GPL-3.0](LICENSE). La base OUI provient du registre public de l'IEEE.
