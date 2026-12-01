@@ -1,5 +1,5 @@
 // Package assets regroupe les fichiers embarqués dans l'exécutable :
-// traductions, et plus tard base OUI, signatures, règles, modèles et CSS/JS.
+// traductions, signatures, règles, modèles et CSS/JS.
 package assets
 
 import "embed"
@@ -8,12 +8,6 @@ import "embed"
 //
 //go:embed i18n/*.json
 var I18n embed.FS
-
-// OUI est le registre IEEE MA-L compressé (« PREFIXE\tFabricant » par ligne),
-// généré par tools/ouigen.
-//
-//go:embed oui.tsv.gz
-var OUI []byte
 
 // Web contient l'interface locale : web/templates/*.html et web/static/*.
 //

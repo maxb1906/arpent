@@ -16,6 +16,7 @@ import (
 	"github.com/maxb1906/arpent/internal/fingerprint"
 	"github.com/maxb1906/arpent/internal/netinfo"
 	"github.com/maxb1906/arpent/internal/pace"
+	sdiscovery "github.com/maxb1906/socle/v2/discovery"
 )
 
 // Méthodes de détection d'un hôte.
@@ -219,7 +220,7 @@ func tcpAlive(ctx context.Context, ip netip.Addr, port int, timeout time.Duratio
 		c.Close()
 		return rtt, true
 	}
-	return rtt, isRefused(err)
+	return rtt, sdiscovery.IsRefused(err)
 }
 
 func resolveNames(ctx context.Context, hosts []Host, workers int) {
