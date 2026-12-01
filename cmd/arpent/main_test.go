@@ -24,13 +24,13 @@ func TestRun(t *testing.T) {
 		{[]string{"--lang", "fr", "hello"}, 0, "Bonjour depuis Arpent"},
 		{[]string{"--lang", "en", "hello"}, 0, "Hello from Arpent"},
 		{[]string{"version"}, 0, "dev"},
-		{[]string{"--lang", "en", "nope"}, 2, "Unknown command: nope"},
-		{[]string{"--lang", "xx"}, 2, "xx"},
+		{[]string{"--lang", "en", "nope"}, 7, "Unknown command: nope"},
+		{[]string{"--lang", "xx"}, 7, "xx"},
 		{[]string{"--lang", "en", "-h"}, 0, "Usage: arpent"},
 		{[]string{"--lang", "en", "help"}, 0, "interfaces"},
 		{[]string{"--lang", "en", "interfaces"}, 0, "Interface"},
 		{[]string{"--lang", "en", "interfaces", "-h"}, 0, "--all"},
-		{[]string{"--lang", "en", "interfaces", "--bogus"}, 2, "Error:"},
+		{[]string{"--lang", "en", "interfaces", "--bogus"}, 7, "Error:"},
 		{[]string{"--lang", "fr", "arp"}, 0, "voisin(s)"},
 	}
 	for _, c := range cases {
@@ -70,7 +70,7 @@ func TestPortsFullNeedsConfirmation(t *testing.T) {
 	defer func() { stdin = old }()
 	stdin = strings.NewReader("n\n")
 	code, out := runCLI(t, "--lang", "en", "ports", "--profile", "full", "--range", "127.0.0.1")
-	if code != 1 || !strings.Contains(out, "Cancelled") {
+	if code != 6 || !strings.Contains(out, "Cancelled") {
 		t.Errorf("code %d : %s", code, out)
 	}
 }
@@ -90,7 +90,7 @@ func TestScanSaveAndShow(t *testing.T) {
 	// Sans confirmation : refus.
 	stdin = strings.NewReader("\n")
 	code, out := runCLI(t, "--lang", "en", "--data", data, "scan", "--site", "Café Test", "--range", "127.0.0.1", "--profile", "quick", "--no-discover", "--no-udp")
-	if code != 1 || !strings.Contains(out, "illegal") {
+	if code != 6 || !strings.Contains(out, "illegal") {
 		t.Fatalf("code %d : %s", code, out)
 	}
 	stdin = strings.NewReader("y\n")
@@ -118,7 +118,7 @@ func TestScanSaveAndShow(t *testing.T) {
 	if code, out = runCLI(t, "--lang", "en", "--data", data, "show", "--site", "Café Test"); !strings.Contains(out, "Devbox") {
 		t.Errorf("annotation absente : %s", out)
 	}
-	if code, _ = runCLI(t, "--data", data, "annotate", "--site", "Café Test", "--ip", "10.9.9.9"); code != 1 {
+	if code, _ = runCLI(t, "--data", data, "annotate", "--site", "Café Test", "--ip", "10.9.9.9"); code != 3 {
 		t.Errorf("appareil inconnu : code %d", code)
 	}
 	if code, out = runCLI(t, "--lang", "en", "--data", data, "report", "--site", "Café Test", "--report-lang", "fr"); code != 0 || !strings.Contains(out, "rapports") {
@@ -141,7 +141,7 @@ func TestScanSaveAndShow(t *testing.T) {
 	if code, out = runCLI(t, "--lang", "en", "--data", data2, "search", "Devbox"); code != 0 || !strings.Contains(out, "Café Test") {
 		t.Errorf("search : %d %s", code, out)
 	}
-	if code, _ = runCLI(t, "--data", data, "show", "--site", "absent"); code != 1 {
+	if code, _ = runCLI(t, "--data", data, "show", "--site", "absent"); code != 3 {
 		t.Errorf("site absent : code %d", code)
 	}
 }

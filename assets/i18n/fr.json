@@ -46,7 +46,7 @@
   "cli.press_enter": "Appuyez sur Entrée pour fermer cette fenêtre.",
   "cli.unknown_command": "Commande inconnue : {command}",
   "cli.unknown_lang": "Langue non prise en charge : {lang} (langues disponibles : {available})",
-  "cli.usage": "Utilisation : arpent [--lang fr|en] [--data dossier] <commande> [options]",
+  "cli.usage": "Utilisation : arpent [--lang fr|nl|en] [--data dossier] <commande> [options]",
   "cli.yes_no": "[o/N]",
   "cmd.advanced": "indique si le mode avancé (Npcap / root) est disponible",
   "cmd.annotate": "annote un appareil (nom, emplacement, connu / validé)",

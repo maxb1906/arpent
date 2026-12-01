@@ -29,7 +29,7 @@ func cmdPorts(e *env, args []string) int {
 	}
 	if profile == portscan.Full && !*yes && !e.confirm(e.T("ports.full_confirm")) {
 		fmt.Fprintln(e.stderr, e.T("cli.aborted"))
-		return 1
+		return 6
 	}
 	targets, err := targetsOrDefault(*rng)
 	if err != nil {
@@ -96,5 +96,5 @@ func (e *env) confirm(question string) bool {
 	fmt.Fprint(e.stderr, question+" "+e.T("cli.yes_no")+" ")
 	line, _ := bufio.NewReader(e.stdin).ReadString('\n')
 	a := strings.ToLower(strings.TrimSpace(line))
-	return a == "o" || a == "oui" || a == "y" || a == "yes"
+	return a == "o" || a == "oui" || a == "y" || a == "yes" || a == "j" || a == "ja"
 }

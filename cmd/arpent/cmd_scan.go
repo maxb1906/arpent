@@ -47,7 +47,7 @@ func cmdScan(e *env, args []string) int {
 	}
 	if profile == portscan.Full && !*yes && !e.confirm(e.T("ports.full_confirm")) {
 		fmt.Fprintln(e.stderr, e.T("cli.aborted"))
-		return 1
+		return 6
 	}
 	targets, err := targetsOrDefault(*rng)
 	if err != nil {
@@ -84,7 +84,7 @@ func cmdScan(e *env, args []string) int {
 		fmt.Fprintln(e.stderr, e.T("legal.warning"))
 		if !*authorized && !e.confirm(e.T("legal.confirm", "site", *site)) {
 			fmt.Fprintln(e.stderr, e.T("cli.aborted"))
-			return 1
+			return 6
 		}
 		meta.AuthorizedAt, meta.AuthorizedBy = time.Now(), *technician
 	}

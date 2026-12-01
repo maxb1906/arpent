@@ -15,7 +15,7 @@ import (
 	"github.com/maxb1906/arpent/internal/config"
 	"github.com/maxb1906/arpent/internal/i18n"
 
-	"github.com/maxb1906/socle/suite"
+	"github.com/maxb1906/socle/v2/suite"
 )
 
 // stdin est remplaçable dans les tests.
@@ -38,10 +38,11 @@ type env struct {
 
 func (e *env) T(key string, pairs ...string) string { return e.tr.T(key, pairs...) }
 
-// fail affiche une erreur traduite et renvoie le code de sortie 1.
+// fail affiche une erreur traduite et renvoie le code de sortie 3 (erreur
+// d'exécution, contrat v2 des suites).
 func (e *env) fail(err error) int {
 	fmt.Fprintln(e.stderr, e.T("cli.error", "error", err.Error()))
-	return 1
+	return 3
 }
 
 // newFlags crée le jeu d'options d'une commande ; l'aide est rendue par usage.
@@ -63,7 +64,7 @@ func (e *env) parse(fs *flag.FlagSet, args []string) (int, bool) {
 	}
 	fmt.Fprintln(e.stderr, e.T("cli.error", "error", err.Error()))
 	e.commandHelp(fs, e.stderr)
-	return 2, false
+	return 7, false
 }
 
 func (e *env) commandHelp(fs *flag.FlagSet, w io.Writer) {
@@ -165,7 +166,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	bundle, err := i18n.Default()
 	if err != nil {
 		fmt.Fprintln(stderr, err)
-		return 1
+		return 3
 	}
 	e := &env{ctx: ctx, bundle: bundle, stdin: stdin, stdout: stdout, stderr: stderr}
 
@@ -188,7 +189,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	} else if !bundle.Has(*lang) {
 		e.tr = bundle.Translator(bundle.Detect())
 		fmt.Fprintln(stderr, e.T("cli.unknown_lang", "lang", *lang, "available", strings.Join(bundle.Languages(), ", ")))
-		return 2
+		return 7
 	}
 	e.tr = bundle.Translator(*lang)
 
@@ -199,7 +200,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	if parseErr != nil {
 		fmt.Fprintln(stderr, e.T("cli.error", "error", parseErr.Error()))
 		usage(e, stderr)
-		return 2
+		return 7
 	}
 
 	// Sans commande (double-clic sur l'exe) : interface (fenêtre ou navigateur).
@@ -211,7 +212,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	if !ok {
 		fmt.Fprintln(stderr, e.T("cli.unknown_command", "command", name))
 		usage(e, stderr)
-		return 2
+		return 7
 	}
 	return c.run(e, rest)
 }

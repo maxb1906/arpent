@@ -46,7 +46,7 @@ func cmdReport(e *env, args []string) int {
 		}
 		if *id == 0 {
 			fmt.Fprintln(e.stdout, e.T("site.no_audit"))
-			return 1
+			return 3
 		}
 	}
 	d, err := report.Build(s, *id, "Arpent "+version)

@@ -51,7 +51,7 @@ func cmdImport(e *env, args []string) int {
 	}
 	if fs.NArg() != 1 {
 		fmt.Fprintln(e.stderr, e.T("import.usage"))
-		return 2
+		return 7
 	}
 	dir, err := e.dataDir()
 	if err != nil {
@@ -89,7 +89,7 @@ func cmdSearch(e *env, args []string) int {
 	q := strings.Join(fs.Args(), " ")
 	if strings.TrimSpace(q) == "" {
 		fmt.Fprintln(e.stderr, e.T("search.usage"))
-		return 2
+		return 7
 	}
 	dir, err := e.dataDir()
 	if err != nil {

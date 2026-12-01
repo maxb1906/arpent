@@ -33,7 +33,7 @@ func cmdCompare(e *env, args []string) int {
 	}
 	if len(done) < 2 && (*from == 0 || *to == 0) {
 		fmt.Fprintln(e.stdout, e.T("web.compare_need_two"))
-		return 1
+		return 3
 	}
 	if *from == 0 {
 		*from = done[len(done)-1].ID

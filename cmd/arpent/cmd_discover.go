@@ -25,7 +25,7 @@ func cmdDiscover(e *env, args []string) int {
 	}
 	if len(targets) == 0 {
 		fmt.Fprintln(e.stderr, e.T("netinfo.no_subnet"))
-		return 1
+		return 3
 	}
 	fmt.Fprintln(e.stderr, e.T("discover.running", "count", fmt.Sprint(len(targets))))
 	start := time.Now()

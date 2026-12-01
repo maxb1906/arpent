@@ -46,7 +46,7 @@ func cmdAnnotate(e *env, args []string) int {
 	d, err := s.GetDevice(*devID)
 	if *devID == 0 || err != nil {
 		fmt.Fprintln(e.stderr, e.T("annotate.not_found"))
-		return 1
+		return 3
 	}
 	// Seules les options données remplacent les valeurs existantes.
 	set := map[string]bool{}

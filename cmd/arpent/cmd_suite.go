@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/maxb1906/socle/suite"
+	"github.com/maxb1906/socle/v2/suite"
 
 	"github.com/maxb1906/arpent/internal/audit"
 	"github.com/maxb1906/arpent/internal/engine"
@@ -21,14 +21,15 @@ import (
 )
 
 // suiteTool implémente « arpent suite » : le contrat de la console Géomètre
-// (github.com/maxb1906/socle/suite). Aucune interface ni question : la
+// (contrat v2, github.com/maxb1906/socle/v2/suite). Aucune interface ni question : la
 // confirmation d'autorisation est donnée par l'écran de confirmation de la
 // console (référence d'intervention), consignée dans l'audit du site.
 type suiteTool struct{ bundle *i18n.Bundle }
 
-// both traduit une clé en français et en anglais (textes pré-rendus du contrat).
+// both traduit une clé en français, néerlandais et anglais (textes
+// pré-rendus du contrat v2).
 func (t suiteTool) both(key string, pairs ...string) suite.Text {
-	return suite.T(t.bundle.Translator("fr").T(key, pairs...), t.bundle.Translator("en").T(key, pairs...))
+	return suite.T3(t.bundle.Translator("fr").T(key, pairs...), t.bundle.Translator("nl").T(key, pairs...), t.bundle.Translator("en").T(key, pairs...))
 }
 
 func (t suiteTool) Manifest() suite.Manifest {
@@ -133,7 +134,7 @@ func (t suiteTool) Run(ctx context.Context, req *suite.Request, em *suite.Emitte
 	if err != nil {
 		return nil, err
 	}
-	fr, en := t.bundle.Translator("fr"), t.bundle.Translator("en")
+	fr, nl, en := t.bundle.Translator("fr"), t.bundle.Translator("nl"), t.bundle.Translator("en")
 	text := func(tr *i18n.Translator, f store.Finding, part string) string {
 		pairs := make([]string, 0, 2*len(f.Params))
 		for k, v := range f.Params {
@@ -148,8 +149,8 @@ func (t suiteTool) Run(ctx context.Context, req *suite.Request, em *suite.Emitte
 		}
 		sf := suite.Finding{ID: fmt.Sprintf("ARP-%s-%d", strings.ToUpper(strings.ReplaceAll(f.Rule, "_", "-")), f.ID), Severity: suiteSeverity(f.Level),
 			TitleKey: "rule." + f.Rule + ".title", Params: f.Params,
-			Title: suite.T(where+" — "+text(fr, f, "title"), where+" — "+text(en, f, "title")),
-			Hint:  suite.T(text(fr, f, "fix"), text(en, f, "fix")), Ref: base + ".html"}
+			Title: suite.T3(where+" — "+text(fr, f, "title"), where+" — "+text(nl, f, "title"), where+" — "+text(en, f, "title")),
+			Hint:  suite.T3(text(fr, f, "fix"), text(nl, f, "fix"), text(en, f, "fix")), Ref: base + ".html"}
 		out.Counts.Add(sf.Severity)
 		out.Findings = append(out.Findings, sf)
 		em.Finding(sf)
