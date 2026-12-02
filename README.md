@@ -5,6 +5,8 @@
 [![CI](https://github.com/maxb1906/arpent/actions/workflows/ci.yml/badge.svg)](https://github.com/maxb1906/arpent/actions/workflows/ci.yml)
 [![Licence : GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue.svg)](LICENSE)
 
+> **Suite [Géomètre](https://github.com/maxb1906/geometre)** — suite d'audit — réseau, sécurité Windows, Active Directory, applicatif, stockage. Piloté par la console `geometre.exe` (profils « Bilan réseau », « Bilan domaine ») ; reste utilisable seul. Contrat commun des suites : [socle v2](https://github.com/maxb1906/socle/blob/main/CONTRACT.md).
+
 Outil **portable** d'audit et de documentation réseau. Un seul exécutable, **sans installation ni droits administrateur** : lancez-le depuis une clé USB sur un PC branché au réseau, il découvre les appareils, identifie les ports et services ouverts, relève les points d'attention et produit un **rapport d'audit** à remettre au client. Relancé quelques mois plus tard, il met en évidence **ce qui a changé**.
 
 Pensé pour les techniciens, indépendants et MSP qui interviennent dans des PME.

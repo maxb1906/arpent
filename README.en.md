@@ -5,6 +5,8 @@
 [![CI](https://github.com/maxb1906/arpent/actions/workflows/ci.yml/badge.svg)](https://github.com/maxb1906/arpent/actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
+> **[Géomètre](https://github.com/maxb1906/geometre) suite** — audit suite — network, Windows security, Active Directory, applications, storage. Driven by the `geometre.exe` console (“Network assessment”, “Domain assessment” profiles); still usable on its own. Common suite contract: [socle v2](https://github.com/maxb1906/socle/blob/main/CONTRACT.md).
+
 A **portable** network audit and documentation tool. A single executable, **no installation and no administrator rights**: run it from a USB stick on a PC plugged into the network, it discovers devices, identifies open ports and services, flags issues and produces an **audit report** to hand over to the client. Run it again a few months later and it highlights **what has changed**.
 
 Built for technicians, freelancers and MSPs working with small businesses.
