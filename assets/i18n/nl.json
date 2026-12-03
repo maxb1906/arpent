@@ -6,6 +6,7 @@
   "advanced.reason.admin": "Npcap is geïnstalleerd, maar Arpent draait niet als beheerder (rechtsklik → Als administrator uitvoeren).",
   "advanced.reason.npcap": "Npcap is niet geïnstalleerd (gratis, om licentieredenen niet meegeleverd: https://npcap.com).",
   "advanced.reason.os": "Niet ondersteund op dit systeem.",
+  "advanced.reason.arm64": "Niet beschikbaar op Windows ARM64 (Npcap-opname alleen ondersteund op x64).",
   "advanced.reason.root": "Arpent draait niet als root (of zonder de capability CAP_NET_RAW).",
   "advanced.reason.socket": "Het systeem weigert raw sockets.",
   "advanced.unavailable": "Geavanceerde modus niet beschikbaar: audit in standaardmodus.",

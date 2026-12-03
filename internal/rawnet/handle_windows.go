@@ -1,3 +1,5 @@
+//go:build windows && !arm64
+
 package rawnet
 
 import (
@@ -8,7 +10,9 @@ import (
 	"github.com/google/gopacket/pcap"
 )
 
-// Windows : Npcap (wpcap.dll chargée dynamiquement par gopacket, sans CGO).
+// Windows amd64 : Npcap (wpcap.dll chargée dynamiquement par gopacket, sans CGO).
+// gopacket/pcap ne définit pas ses types pour windows/arm64 : voir
+// handle_windows_arm64.go.
 // Npcap n'est pas embarqué : sa licence gratuite n'autorise pas la
 // redistribution ; on détecte sa présence.
 

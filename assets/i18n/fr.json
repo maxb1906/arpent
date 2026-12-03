@@ -6,6 +6,7 @@
   "advanced.reason.admin": "Npcap est installé, mais Arpent n'est pas lancé en administrateur (clic droit → Exécuter en tant qu'administrateur).",
   "advanced.reason.npcap": "Npcap n'est pas installé (gratuit, non embarqué pour raison de licence : https://npcap.com).",
   "advanced.reason.os": "Non pris en charge sur ce système.",
+  "advanced.reason.arm64": "Non disponible sur Windows ARM64 (capture Npcap prise en charge en x64 uniquement).",
   "advanced.reason.root": "Arpent n'est pas lancé en root (ou sans la capacité CAP_NET_RAW).",
   "advanced.reason.socket": "Le système refuse les sockets bruts.",
   "advanced.unavailable": "Mode avancé indisponible : audit en mode standard.",

@@ -17,7 +17,7 @@ Scanning a network without permission is **illegal**, in Belgium and elsewhere. 
 
 ## Features
 
-- **Device discovery**: ping (when allowed), TCP probes, active ARP requests on Windows (`SendARP`, no Npcap), the OS ARP table; vendor from the embedded IEEE OUI database; names from reverse DNS, NetBIOS, mDNS/Bonjour and UPnP.
+- **Device discovery**: ping (when allowed), TCP probes, active ARP requests on Windows (`SendARP`, no Npcap), the OS ARP table; optional advanced mode (raw ARP, SYN) with Npcap on Windows x64 — unavailable on Windows ARM64, where the rest of Arpent works; vendor from the embedded IEEE OUI database; names from reverse DNS, NetBIOS, mDNS/Bonjour and UPnP.
 - **Rate-limited TCP port scan** (quick ≈ 100 ports, standard ≈ 1400, full 65535) and targeted UDP (DNS, NetBIOS, SNMP, SSDP, mDNS).
 - **Service identification**: banners (SSH, FTP, SMTP, POP3, IMAP, Telnet, MySQL, VNC), HTTP (title, server, redirect, favicon), TLS (certificate, expiry, self-signed, version), SMB (SMBv1, signing), SNMP.
 - **Device type** guessed from signatures (printer, NAS, camera, router, hypervisor, phone…).
@@ -67,7 +67,7 @@ Requirements: [Go](https://go.dev/dl/) (version in `go.mod`). No CGO: cross-comp
 ```sh
 make test        # unit tests (with the race detector)
 make windows     # dist/arpent-windows-amd64.exe
-make build-all   # windows/amd64, linux/amd64, linux/arm64, darwin/arm64
+make build-all   # windows/amd64, windows/arm64, linux/amd64, linux/arm64, darwin/arm64
 ```
 
 Releases are published by GitHub Actions + GoReleaser on every `vX.Y.Z` tag.

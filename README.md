@@ -17,7 +17,7 @@ Scanner un réseau sans autorisation est **illégal**, en Belgique comme ailleur
 
 ## Fonctionnalités
 
-- **Découverte** des appareils : ping (si permis), sondes TCP, requêtes ARP actives sous Windows (`SendARP`, sans Npcap), table ARP du système ; fabricant d'après la base OUI de l'IEEE embarquée ; noms par DNS inverse, NetBIOS, mDNS/Bonjour et UPnP.
+- **Découverte** des appareils : ping (si permis), sondes TCP, requêtes ARP actives sous Windows (`SendARP`, sans Npcap), table ARP du système ; mode avancé facultatif (ARP brut, SYN) avec Npcap sous Windows x64 — indisponible sous Windows ARM64, le reste d'Arpent y fonctionne ; fabricant d'après la base OUI de l'IEEE embarquée ; noms par DNS inverse, NetBIOS, mDNS/Bonjour et UPnP.
 - **Scan des ports** TCP à débit limité (profils rapide ≈ 100 ports, standard ≈ 1400, complet 65535) et UDP ciblé (DNS, NetBIOS, SNMP, SSDP, mDNS).
 - **Identification des services** : bannières (SSH, FTP, SMTP, POP3, IMAP, Telnet, MySQL, VNC), HTTP (titre, serveur, redirection, favicon), TLS (certificat, expiration, auto-signé, version), SMB (SMBv1, signature), SNMP.
 - **Type d'appareil** deviné par signatures (imprimante, NAS, caméra, routeur, hyperviseur, téléphone…).
@@ -67,7 +67,7 @@ Prérequis : [Go](https://go.dev/dl/) (version de `go.mod`). Aucun CGO : la cros
 ```sh
 make test        # tests unitaires (avec détecteur de courses)
 make windows     # dist/arpent-windows-amd64.exe
-make build-all   # windows/amd64, linux/amd64, linux/arm64, darwin/arm64
+make build-all   # windows/amd64, windows/arm64, linux/amd64, linux/arm64, darwin/arm64
 ```
 
 Les versions sont publiées par GitHub Actions + GoReleaser à chaque tag `vX.Y.Z`.
