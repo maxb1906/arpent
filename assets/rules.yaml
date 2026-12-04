@@ -11,6 +11,7 @@
 #   smb_v1: true              snmp_public: true      ssdp: true
 #   ssh_protocol_v1: true
 #   outdated: [{product: Nom, below: "1.2.3"}]   (comparaison numérique)
+#   cve: true                 (version présente dans la base CVE hors ligne, internal/cve)
 # Niveaux : info, warning (Attention), critical (Critique).
 
 - id: telnet
@@ -75,6 +76,12 @@
 - id: ssh_v1
   level: warning
   match: { ssh_protocol_v1: true }
+
+# Vulnérabilité connue possible : plafonnée à « warning » (les distributions
+# rétroportent les correctifs sans changer la version annoncée).
+- id: cve_possible
+  level: warning
+  match: { cve: true }
 
 - id: outdated
   level: warning

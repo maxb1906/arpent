@@ -1,0 +1,911 @@
+{
+ "entries": [
+  {
+   "cve": "CVE-2001-0766",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "version": "1.3.14"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2002-0083",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "openbsd:openssh",
+     "start_including": "2.0",
+     "end_excluding": "3.1"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2002-0639",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "openbsd:openssh",
+     "start_including": "2.9.9",
+     "end_including": "3.3"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2009-3555",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_including": "2.2.14"
+    },
+    {
+     "cpe": "f5:nginx",
+     "start_including": "0.1.0",
+     "end_including": "0.8.22"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2010-20103",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "proftpd:proftpd",
+     "version": "1.3.3c"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2010-4478",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "openbsd:openssh",
+     "end_including": "5.6"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.2.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.2.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.2.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.2.27"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.5"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.5.7"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "1.5.8"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.1.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.3.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.5"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.5.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.5.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.9"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.9.9"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.9.9p2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.9p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "2.9p2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.0"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.0.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.0.1p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.0.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.0.2p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.0p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.1p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.2.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.2.2p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.2.3p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.3p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.4"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.4p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.5"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.5p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.6"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.6.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.6.1p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.6.1p2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.7"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.7.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.7.1p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.7.1p2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.8"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.8.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.8.1p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.9"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.9.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "3.9.1p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.0"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.0p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.1p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.2p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.3p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.3p2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.4"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.4p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.5"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.6"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.7"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.7p1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.8"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "4.9"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "5.0"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "5.1"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "5.2"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "5.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "5.4"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "5.5"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2014-2323",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "lighttpd:lighttpd",
+     "end_excluding": "1.4.35"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2015-3306",
+   "cvss": 10,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "proftpd:proftpd",
+     "version": "1.3.5"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2016-0746",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "f5:nginx",
+     "start_including": "0.6.18",
+     "end_including": "1.8.0"
+    },
+    {
+     "cpe": "f5:nginx",
+     "start_including": "1.9.0",
+     "end_excluding": "1.9.10"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2016-1908",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "openbsd:openssh",
+     "end_excluding": "7.2"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2017-20005",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "f5:nginx",
+     "end_excluding": "1.13.6"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2017-3167",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.2.0",
+     "end_excluding": "2.2.33"
+    },
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.26"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2018-1312",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.1"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.2"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.3"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.4"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.6"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.7"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.9"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.10"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.12"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.16"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.17"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.18"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.20"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.23"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.25"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.26"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.27"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.28"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.29"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2019-0211",
+   "cvss": 7.8,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.17",
+     "end_including": "2.4.38"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2019-10082",
+   "cvss": 9.1,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.18",
+     "end_including": "2.4.39"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2019-12815",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "proftpd:proftpd",
+     "end_including": "1.3.5b"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2020-11984",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.32",
+     "end_including": "2.4.43"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2021-26691",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_including": "2.4.46"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2021-39275",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_excluding": "2.4.49"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2021-40438",
+   "cvss": 9,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_including": "2.4.48"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2021-41773",
+   "cvss": 9.8,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.49"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2021-42013",
+   "cvss": 9.8,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.49"
+    },
+    {
+     "cpe": "apache:http_server",
+     "version": "2.4.50"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2021-44790",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_excluding": "2.4.52"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2022-22720",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_including": "2.4.52"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2022-22721",
+   "cvss": 9.1,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_including": "2.4.52"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2022-23943",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.53"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2022-28615",
+   "cvss": 9.1,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_excluding": "2.4.54"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2022-31813",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_excluding": "2.4.54"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2022-36760",
+   "cvss": 9,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.55"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2023-25690",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_including": "2.4.55"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2023-28531",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "openbsd:openssh",
+     "start_including": "8.9",
+     "end_excluding": "9.3"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2023-38408",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "openbsd:openssh",
+     "end_excluding": "9.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "9.3"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "9.3p1"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2023-44487",
+   "cvss": 7.5,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "f5:nginx",
+     "start_including": "1.9.5",
+     "end_including": "1.25.2"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2024-38474",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.60"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2024-38475",
+   "cvss": 9.1,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.60"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2024-38476",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.60"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2025-12642",
+   "cvss": 9.1,
+   "ranges": [
+    {
+     "cpe": "lighttpd:lighttpd",
+     "version": "1.4.80"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2025-23048",
+   "cvss": 9.1,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.35",
+     "end_excluding": "2.4.64"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-123158",
+   "cvss": 8.1,
+   "kev": true,
+   "ranges": [
+    {
+     "cpe": "openbsd:openssh",
+     "end_excluding": "10.6"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "10.6"
+    },
+    {
+     "cpe": "openbsd:openssh",
+     "version": "10.6p1"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-28780",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_excluding": "2.4.67"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-29167",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.68"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-42535",
+   "cvss": 9.1,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "end_excluding": "2.4.68"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-44631",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.68"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-56154",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.69"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-57941",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.69"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-59797",
+   "cvss": 9.8,
+   "ranges": [
+    {
+     "cpe": "apache:http_server",
+     "start_including": "2.4.0",
+     "end_excluding": "2.4.69"
+    }
+   ]
+  }
+ ],
+ "generated_at": "2026-12-04",
+ "source": "NVD API 2.0 (CVSS v3 \u003e= 9) + CISA KEV"
+}

@@ -54,7 +54,7 @@ func TestEvaluate(t *testing.T) {
 		got[f.Rule+"@"+f.Params["port"]] = f
 	}
 	want := []string{"telnet@23", "http_admin_plain@80", "outdated@80", "tls_expiring@443", "tls_self_signed@443",
-		"tls_old@443", "tls_expired@8443", "ssh_v1@22", "outdated@22", "database_exposed@3306", "snmp_public@161", "smb_v1@445"}
+		"tls_old@443", "tls_expired@8443", "ssh_v1@22", "outdated@22", "cve_possible@22", "database_exposed@3306", "snmp_public@161", "smb_v1@445"}
 	for _, w := range want {
 		if _, ok := got[w]; !ok {
 			t.Errorf("point attendu absent : %s", w)
@@ -68,6 +68,9 @@ func TestEvaluate(t *testing.T) {
 		if !found {
 			t.Errorf("point inattendu : %s", k)
 		}
+	}
+	if f := got["cve_possible@22"]; f.Level != Warning || f.Params["product"] != "OpenSSH" || f.Params["cves"] == "" {
+		t.Errorf("cve %+v", f)
 	}
 	if f := got["tls_expiring@443"]; f.Params["days"] != "10" || f.Level != Warning {
 		t.Errorf("%+v", f)

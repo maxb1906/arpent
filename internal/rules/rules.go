@@ -5,6 +5,8 @@
 package rules
 
 import (
+	"github.com/maxb1906/arpent/internal/cve"
+
 	"fmt"
 	"regexp"
 	"sort"
@@ -58,6 +60,9 @@ type Match struct {
 	SSDP           bool       `yaml:"ssdp"`
 	SSHProtocolV1  bool       `yaml:"ssh_protocol_v1"`
 	Outdated       []Outdated `yaml:"outdated"`
+	// CVE : la version annoncée figure dans la base hors ligne
+	// (internal/cve) ; correspondance « possible » (rétroportages).
+	CVE bool `yaml:"cve"`
 }
 
 // Outdated : un produit est signalé si sa version est inférieure à Below.
@@ -197,6 +202,27 @@ func (m Match) eval(sv store.Service, now time.Time) (map[string]string, bool) {
 					p["product"], p["version"] = cand[0], cand[1]
 					hit = true
 				}
+			}
+		}
+		if !hit {
+			return nil, false
+		}
+	}
+	if m.CVE {
+		hit := false
+		for _, cand := range products(sv) {
+			if es := cve.Match(cand[0], cand[1]); len(es) > 0 {
+				ids := make([]string, 0, 4)
+				for i, e := range es {
+					if i == 4 {
+						ids = append(ids, "…")
+						break
+					}
+					ids = append(ids, e.CVE)
+				}
+				p["product"], p["version"], p["cves"], p["count"], p["date"] = cand[0], cand[1], strings.Join(ids, ", "), strconv.Itoa(len(es)), cve.GeneratedAt()
+				hit = true
+				break
 			}
 		}
 		if !hit {

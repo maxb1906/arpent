@@ -22,6 +22,9 @@ Scanner un réseau sans autorisation est **illégal**, en Belgique comme ailleur
 - **Identification des services** : bannières (SSH, FTP, SMTP, POP3, IMAP, Telnet, MySQL, VNC), HTTP (titre, serveur, redirection, favicon), TLS (certificat, expiration, auto-signé, version), SMB (SMBv1, signature), SNMP.
 - **Type d'appareil** deviné par signatures (imprimante, NAS, caméra, routeur, hyperviseur, téléphone…).
 - **Points d'attention** classés Info / Attention / Critique, expliqués simplement pour le client : Telnet, SMBv1, RDP, admin HTTP sans TLS, certificats expirés, SNMP `public`, bases de données exposées, logiciels anciens…
+- **Topologie** (`arpent topo`) : inventaire SNMP v2c en lecture seule des switches désignés (interfaces, voisins **LLDP** et **CDP**, table MAC facultative), schéma **diagrams.net** (`.drawio` : sous-réseaux, passerelles, switches, liens) avec les appareils du dernier audit ; la communauté n'est jamais enregistrée.
+- **IPv6** : adresses lues dans la table de voisins du poste (NDP, aucun paquet émis, pas de balayage IPv6) et rattachées aux appareils par MAC.
+- **Vulnérabilités connues possibles** : base hors ligne datée (NVD CVSS ≥ 9 et catalogue KEV de la CISA, générée au build) pour OpenSSH, Apache, nginx, lighttpd, vsFTPd, ProFTPD, Dropbear ; niveau plafonné à « Attention » (les distributions rétroportent les correctifs sans changer la version annoncée).
 - **Historique par site** et **détection des changements** : nouvel appareil inconnu, appareil disparu, port ouvert ou fermé, version ou certificat modifié, changement d'IP ; liste d'appareils « connus / validés » et annotations.
 - **Rapport** HTML autonome (un seul fichier, lisible hors ligne, imprimable en PDF), exports CSV et JSON, en **français ou en anglais** indépendamment de la langue de l'interface ; émetteur et logo personnalisables.
 - Interface web **locale** (127.0.0.1 uniquement) : rien n'est exposé sur le réseau audité, rien n'est envoyé sur Internet.
@@ -50,6 +53,7 @@ arpent scan --site "Pharmacie X" --range 192.168.1.0/24 --profile standard
 arpent report --site "Pharmacie X" --format html --report-lang en
 arpent sites | audits --site … | show --site … | annotate --site … --ip … --label … --known
 arpent discover | ports | interfaces | arp --active
+arpent topo --switch 192.168.1.2,192.168.1.3 --community lecture --macs --site "Pharmacie X" --drawio schema.drawio
 arpent config --technician "Nom" --company "Ma société" --logo logo.png
 arpent help                 # toutes les commandes ; arpent <commande> -h pour les options
 ```

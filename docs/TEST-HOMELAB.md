@@ -39,5 +39,12 @@
 - [ ] Installer Npcap (npcap.com), relancer Arpent **en administrateur** : l'option « Mode avancé » apparaît.
 - [ ] Audit avancé avec 2 min d'écoute passive : appareils supplémentaires (méthodes `arp-raw`, `passive`), noms DHCP, mêmes ports ouverts qu'en mode standard, durée comparée ; mode « avancé » mentionné dans le rapport.
 
+## Topologie, IPv6, CVE (pistes, 2026-12)
+- [ ] `arpent.exe topo --switch <IP du switch> --community <communauté RO> --macs` : voisins LLDP (et CDP si Cisco) cohérents avec le câblage, tables non lues signalées.
+- [ ] Mauvaise communauté : « pas de réponse SNMP », code 3 ; la communauté n'apparaît ni dans la sortie ni dans le JSON.
+- [ ] `--site Homelab --drawio schema.drawio` : ouverture dans diagrams.net, sous-réseaux, passerelle, liens nommés par port.
+- [ ] Audit avec IPv6 actif sur le LAN : colonne/JSON `ipv6` des appareils (adresses globales et lien-local, rattachement par MAC).
+- [ ] Service volontairement ancien (ex. conteneur Apache 2.4.49) : point « Vulnérabilité connue possible » (CVE-2021-41773), niveau Attention.
+
 ## Bilan
 - [ ] Reporter les problèmes en issues GitHub, puis cocher l'étape 11 et taguer `v1.0.0` (le workflow Release publie les binaires).

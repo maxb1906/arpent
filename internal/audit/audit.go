@@ -4,6 +4,8 @@
 package audit
 
 import (
+	"github.com/maxb1906/arpent/internal/ndp"
+
 	"context"
 	"net/netip"
 	"time"
@@ -198,6 +200,10 @@ func Run(ctx context.Context, opt Options) (*Result, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
+	// 5. Adresses IPv6 : table de voisins du poste (passive, aucun paquet).
+	if ns, err := ndp.Table(); err == nil {
+		attachIPv6(res.Hosts, ndp.Attach(ns))
+	}
 	sigs := fingerprint.DefaultSignatures()
 	for i := range res.Hosts {
 		h := &res.Hosts[i]
@@ -205,4 +211,13 @@ func Run(ctx context.Context, opt Options) (*Result, error) {
 	}
 	res.Finished = time.Now()
 	return res, nil
+}
+
+// attachIPv6 rattache les adresses IPv6 voisines aux hôtes par MAC.
+func attachIPv6(hosts []Host, byMAC map[string][]string) {
+	for i := range hosts {
+		if len(hosts[i].MAC) > 0 {
+			hosts[i].Extra.IPv6 = byMAC[hosts[i].MAC.String()]
+		}
+	}
 }

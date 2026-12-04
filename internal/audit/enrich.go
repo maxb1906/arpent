@@ -18,6 +18,7 @@ type Extra struct {
 	SNMPDescr    string             `json:"snmp_descr,omitempty"`
 	DNSVersion   string             `json:"dns_version,omitempty"`
 	Product      string             `json:"product,omitempty"` // produit deviné (signatures)
+	IPv6         []string           `json:"ipv6,omitempty"`    // voisins NDP du poste, rattachés par MAC
 }
 
 // enrich décode les réponses UDP et interroge mDNS (nom) et UPnP (description).
